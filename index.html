@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#05070A"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>KOCSEND</title><link rel="manifest" href="manifest.json"><link rel="icon" href="192.png">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#05070A;color:#F3F5F7;font:16px/1.5 system-ui,sans-serif;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#05070A}
+#k{position:fixed;inset:0;z-index:2;background:#05070A;display:flex;flex-direction:column;justify-content:center;padding:24px;gap:14px}
+#k[hidden]{display:none}h1{font-size:30px}p{color:#C2CAD2}input,button{width:100%;min-height:50px;border-radius:3px;font:inherit;padding:0 14px}
+input{background:#151A20;color:#fff;border:1px solid #56606B}button{background:#F3F5F7;color:#0B0E12;border:0;font-weight:600}button.i{background:none;color:#F3F5F7;border:1px solid #56606B}
+.c{height:6px;background:repeating-linear-gradient(90deg,#2CC567 0 10px,transparent 10px 13px);animation:y 3s linear infinite}@keyframes y{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.c{animation:none}}.h{color:#FF7A7A}
+</style></head><body>
+<div id="k"></div>
+<script>
+// Gizli adres bu dosyada YOKTUR: ilk acilista telefona yapistirilir, yalniz bu telefonda kalir.
+var K='kocsend_adres',RE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/,k=document.getElementById('k'),f=null,z=0;
+function oku(){try{return localStorage.getItem(K)||'';}catch(e){return '';}}
+function sor(h){clearTimeout(z);if(f){f.remove();f=null;}k.hidden=false;k.innerHTML='<h1>KOCSEND</h1><p>ANA MERKEZ adresini bir kez yap\u0131\u015ft\u0131r. Yaln\u0131z bu telefonda saklan\u0131r.</p><input id="a" type="password" autocomplete="off" placeholder="Adresi yap\u0131\u015ft\u0131r" aria-label="ANA MERKEZ adresi"><p class="h" id="h" role="alert"></p><button id="t">A\u00e7</button>';
+ document.getElementById('h').textContent=h||'';document.getElementById('t').onclick=function(){var a=document.getElementById('a').value.trim().split(/[?#]/)[0];if(!RE.test(a)){document.getElementById('h').textContent='Bu adres do\u011fru de\u011fil: script.google.com ile ba\u015flay\u0131p /exec ile bitmeli.';return;}try{localStorage.setItem(K,a);}catch(e){}ac(a);};}
+function ac(a){clearTimeout(z);if(f)f.remove();k.hidden=false;k.innerHTML='<h1>KOCSEND</h1><div class="c"></div><p>Ana Merkez a\u00e7\u0131l\u0131yor</p>';f=document.createElement('iframe');f.title='KOCSEND Ana Merkez';f.allow='fullscreen; clipboard-write; clipboard-read; autoplay';f.src=a;document.body.insertBefore(f,k);z=setTimeout(yok,30000);}
+function yok(){k.hidden=false;k.innerHTML='<h1>KOCSEND</h1><p>'+(navigator.onLine===false?'\u0130nternet yok.':'Ana Merkez 30 saniyede a\u00e7\u0131lmad\u0131.')+'</p><button id="y">Yeniden dene</button><button class="i" id="d">Adresi de\u011fi\u015ftir</button>';document.getElementById('y').onclick=function(){ac(oku());};document.getElementById('d').onclick=function(){sor();};}
+addEventListener('message',function(e){if(e.data!=='kocsend-hazir'||!/^https:\/\/([\w-]+\.)*(googleusercontent|google)\.com$/.test(e.origin))return;clearTimeout(z);k.hidden=true;});
+var A=oku();RE.test(A)?ac(A):sor();
+</script></body></html>
